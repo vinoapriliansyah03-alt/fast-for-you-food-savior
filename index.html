@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fast For You ⚡ — Kenyang Kilat Food Savior</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      box-sizing: border-box;
+    }
+    body {
+      background: linear-gradient(135deg, #FFEDD5 0%, #FED7AA 50%, #FDBA74 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    /* Chunky Soft-Neubrutalism Utilities */
+    .chunky-card {
+      background: #FFFFFF;
+      border: 2.5px solid #1E293B;
+      border-radius: 24px;
+      box-shadow: 4px 4px 0px #1E293B;
+    }
+    .chunky-card-sm {
+      background: #FFFFFF;
+      border: 2px solid #1E293B;
+      border-radius: 18px;
+      box-shadow: 3px 3px 0px #1E293B;
+    }
+    .chunky-btn {
+      border: 2.5px solid #1E293B;
+      border-radius: 18px;
+      box-shadow: 3px 3px 0px #1E293B;
+      transition: all 0.12s ease;
+    }
+    .chunky-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #1E293B;
+    }
+    .chunky-input {
+      background: #FFFFFF;
+      border: 2.5px solid #1E293B;
+      border-radius: 18px;
+      transition: all 0.15s ease;
+    }
+    .chunky-input:focus-within {
+      box-shadow: 3px 3px 0px #FF7A00;
+      border-color: #FF7A00;
+    }
+    /* Hide scrollbar inside phone frame */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes floatCat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .cat-float {
+      animation: floatCat 2.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Phone Frame -->
+  <div class="w-full max-w-[410px] h-[840px] bg-[#FFF8EE] border-[6px] border-[#1E293B] rounded-[46px] shadow-2xl overflow-hidden flex flex-col relative">
+    
+    <!-- Top iOS Status Bar -->
+    <div class="px-7 pt-3 pb-2 flex items-center justify-between text-xs font-extrabold text-[#1E293B] bg-transparent z-20 shrink-0">
+      <span>19:42</span>
+      <div class="w-24 h-5 bg-[#1E293B] rounded-full flex items-center justify-end px-2">
+        <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span>5G</span>
+        <div class="w-5 h-2.5 border-2 border-[#1E293B] rounded-sm p-0.5 flex items-center">
+          <div class="w-full h-full bg-[#1E293B]"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN CONTAINER -->
+    <div id="app-screens" class="flex-1 overflow-y-auto no-scrollbar relative">
+
+      <!-- ==================== 1. SIGN IN SCREEN ==================== -->
+      <section id="screen-signin" class="p-6 flex flex-col justify-between min-h-full">
+        <div class="text-center mt-2">
+          <!-- Cute Cat Chef Logo KK -->
+          <div class="w-28 h-28 mx-auto rounded-full bg-[#FFEDD5] border-2 border-dashed border-[#FF7A00] flex items-center justify-center relative cat-float">
+            <svg viewBox="0 0 120 120" class="w-24 h-24">
+              <!-- Lightning bolts -->
+              <path d="M22 30 L14 46 L23 46 L18 60 L32 42 L23 42 Z" fill="#FF7A00" stroke="#1E293B" stroke-width="2"/>
+              <path d="M98 28 L90 44 L99 44 L94 58 L108 40 L99 40 Z" fill="#FACC15" stroke="#1E293B" stroke-width="2"/>
+              <!-- Chef Hat -->
+              <path d="M44 32 C38 32, 36 22, 45 20 C48 13, 66 13, 69 20 C78 22, 76 32, 70 32 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+              <rect x="46" y="31" width="22" height="6" rx="2" fill="#FFF8EE" stroke="#1E293B" stroke-width="2"/>
+              <!-- Cat Ears -->
+              <polygon points="35,52 40,35 52,44" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+              <polygon points="85,52 80,35 68,44" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+              <!-- Cat Head -->
+              <ellipse cx="60" cy="62" rx="28" ry="22" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+              <!-- Eyes & Nose -->
+              <circle cx="50" cy="60" r="3.5" fill="#1E293B"/>
+              <circle cx="70" cy="60" r="3.5" fill="#1E293B"/>
+              <circle cx="49" cy="59" r="1.2" fill="#FFFFFF"/>
+              <circle cx="69" cy="59" r="1.2" fill="#FFFFFF"/>
+              <polygon points="57,65 63,65 60,69" fill="#FF7A00"/>
+              <path d="M54 71 Q60 76 66 71" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+              <!-- Whiskers -->
+              <line x1="26" y1="60" x2="38" y2="62" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+              <line x1="26" y1="67" x2="38" y2="66" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+              <line x1="82" y1="62" x2="94" y2="60" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+              <line x1="82" y1="66" x2="94" y2="67" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+              <!-- KK Badge -->
+              <rect x="44" y="80" width="32" height="16" rx="8" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+              <text x="60" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">KK</text>
+            </svg>
+          </div>
+
+          <h1 class="text-2xl font-extrabold text-[#1E293B] mt-3">Fast For You ⚡</h1>
+          <span class="inline-block mt-1 px-3 py-1 rounded-full bg-[#FFEDD5] text-[#C2410C] text-xs font-bold">
+            Kenyang Kilat • Food Savior App
+          </span>
+        </div>
+
+        <!-- Login Form -->
+        <div class="space-y-3.5 my-4">
+          <div class="chunky-input px-4 py-2.5">
+            <label class="block text-[10px] font-extrabold text-slate-400 tracking-wider uppercase">Email atau Nomor HP</label>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span>📱</span>
+              <input type="text" value="queensakilatsaver@gmail.com" class="w-full text-sm font-bold text-[#1E293B] outline-none bg-transparent" />
+            </div>
+          </div>
+
+          <div class="chunky-input px-4 py-2.5">
+            <label class="block text-[10px] font-extrabold text-slate-400 tracking-wider uppercase">Kata Sandi</label>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span>🔒</span>
+              <input id="login-pass" type="password" value="kenyangkilat123" class="w-full text-sm font-bold text-[#1E293B] outline-none bg-transparent" />
+              <button type="button" onclick="togglePass()" class="text-xs font-bold text-slate-500">👁️</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs font-bold px-1">
+            <label class="flex items-center gap-1.5 text-slate-700 cursor-pointer">
+              <input type="checkbox" checked class="accent-[#FF7A00] w-4 h-4 rounded" />
+              Ingat Saya
+            </label>
+            <a href="#" class="text-[#EA580C] underline">Bantuan Login?</a>
+          </div>
+
+          <button onclick="switchScreen('home')" class="w-full py-3.5 bg-gradient-to-r from-[#FF7A00] to-[#FF9E2C] text-white font-extrabold text-sm chunky-btn">
+            MASUK SEKARANG →
+          </button>
+
+          <div class="relative flex items-center py-1">
+            <div class="flex-grow border-t border-slate-300"></div>
+            <span class="flex-shrink mx-3 text-[10px] font-extrabold text-slate-400 uppercase">Atau Masuk Cepat</span>
+            <div class="flex-grow border-t border-slate-300"></div>
+          </div>
+
+          <!-- Google & Apple ID Buttons -->
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="switchScreen('home')" class="chunky-btn bg-white py-2.5 px-3 flex items-center justify-center gap-2 text-xs font-extrabold text-[#1E293B]">
+              <span class="text-red-500 font-black text-sm">G</span> Google
+            </button>
+            <button onclick="switchScreen('home')" class="chunky-btn bg-[#1E293B] py-2.5 px-3 flex items-center justify-center gap-2 text-xs font-extrabold text-white">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+              Apple ID
+            </button>
+          </div>
+        </div>
+
+        <p class="text-center text-xs font-bold text-slate-600 mb-2">
+          Belum punya akun? 
+          <button onclick="switchScreen('signup')" class="text-[#EA580C] font-extrabold underline">Daftar Kenyang Kilat</button>
+        </p>
+      </section>
+
+      <!-- ==================== 2. SIGN UP SCREEN ==================== -->
+      <section id="screen-signup" class="hidden p-6 flex flex-col justify-between min-h-full">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <button onclick="switchScreen('signin')" class="w-10 h-10 chunky-btn bg-white flex items-center justify-center font-extrabold">←</button>
+            <div>
+              <h2 class="text-lg font-extrabold text-[#1E293B]">Daftar Akun Baru ⚡</h2>
+              <p class="text-xs font-semibold text-slate-500">Mulai selamatkan makanan lezat di sekitarmu!</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 mt-4">
+            <div class="chunky-input px-4 py-2.5">
+              <label class="block text-[10px] font-extrabold text-slate-400 uppercase">Nama Lengkap</label>
+              <input type="text" placeholder="Contoh: Queensa Khadijah" class="w-full text-sm font-bold text-[#1E293B] outline-none mt-0.5" />
+            </div>
+            <div class="chunky-input px-4 py-2.5">
+              <label class="block text-[10px] font-extrabold text-slate-400 uppercase">Email Aktif</label>
+              <input type="email" placeholder="nama@email.com" class="w-full text-sm font-bold text-[#1E293B] outline-none mt-0.5" />
+            </div>
+            <div class="chunky-input px-4 py-2.5">
+              <label class="block text-[10px] font-extrabold text-slate-400 uppercase">Nomor WhatsApp</label>
+              <input type="tel" placeholder="+62 812-3456-7890" class="w-full text-sm font-bold text-[#1E293B] outline-none mt-0.5" />
+            </div>
+            <div class="chunky-input px-4 py-2.5">
+              <label class="block text-[10px] font-extrabold text-slate-400 uppercase">Buat Kata Sandi</label>
+              <input type="password" placeholder="Minimal 8 karakter" class="w-full text-sm font-bold text-[#1E293B] outline-none mt-0.5" />
+            </div>
+
+            <button onclick="switchScreen('home')" class="w-full py-3.5 bg-gradient-to-r from-[#FF7A00] to-[#FF9E2C] text-white font-extrabold text-sm chunky-btn mt-2">
+              BUAT AKUN & MULAI HEMAT →
+            </button>
+
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <button onclick="switchScreen('home')" class="chunky-btn bg-white py-2.5 px-3 flex items-center justify-center gap-2 text-xs font-extrabold text-[#1E293B]">
+                <span class="text-red-500 font-black text-sm">G</span> Daftar Google
+              </button>
+              <button onclick="switchScreen('home')" class="chunky-btn bg-[#1E293B] py-2.5 px-3 flex items-center justify-center gap-2 text-xs font-extrabold text-white">
+                 Daftar Apple ID
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-center text-xs font-bold text-slate-600 mt-4">
+          Sudah punya akun? 
+          <button onclick="switchScreen('signin')" class="text-[#EA580C] font-extrabold underline">Masuk di sini</button>
+        </p>
+      </section>
+
+      <!-- ==================== 3. HOME FEED & COUNTDOWN ==================== -->
+      <section id="screen-home" class="hidden pb-24">
+        <!-- Orange Gradient Header -->
+        <div class="bg-gradient-to-b from-[#FF7A00] to-[#FF9E2C] p-4 rounded-b-[32px] border-b-[3px] border-[#1E293B] space-y-3">
+          <!-- Geofencing Location Bar -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex-1 bg-white border-2 border-[#1E293B] rounded-2xl px-3 py-2 flex items-center gap-2 shadow-[2px_2px_0px_#1E293B]">
+              <span class="text-orange-500">📍</span>
+              <div class="flex-1 min-w-0">
+                <p class="text-[9px] font-extrabold text-slate-400 uppercase">Lokasi Ambil (Geofence 1–3KM)</p>
+                <p class="text-xs font-extrabold text-[#1E293B] truncate">Gelar Waroeng, Sudirman</p>
+              </div>
+              <span class="text-xs font-bold">▼</span>
+            </div>
+            <button onclick="switchScreen('profile')" class="w-11 h-11 rounded-2xl bg-[#FFF8EE] border-2 border-[#1E293B] flex items-center justify-center font-extrabold text-xs shadow-[2px_2px_0px_#1E293B]">
+              KK🐱
+            </button>
+          </div>
+
+          <!-- KenyangPay Wallet Bar -->
+          <div class="bg-white border-2 border-[#1E293B] rounded-2xl px-3.5 py-2.5 flex items-center justify-between shadow-[3px_3px_0px_#1E293B]">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-[#FFEDD5] border border-[#1E293B] flex items-center justify-center text-orange-500 font-black">⚡</div>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-extrabold text-slate-400">KENYANGPAY</span>
+                  <span class="px-1.5 py-0.2 bg-emerald-100 text-emerald-700 text-[9px] font-extrabold rounded-md">Aktif</span>
+                </div>
+                <p class="text-sm font-extrabold text-[#1E293B]">Rp 84.500</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button class="px-3 py-1.5 bg-[#FF7A00] text-white text-xs font-extrabold rounded-xl border-2 border-[#1E293B]">+ Isi</button>
+              <button onclick="switchScreen('review')" class="px-2.5 py-1.5 bg-slate-100 text-[#1E293B] text-xs font-extrabold rounded-xl border-2 border-[#1E293B]">Ulas</button>
+            </div>
+          </div>
+
+          <!-- Search Input -->
+          <div class="bg-white border-2 border-[#1E293B] rounded-2xl px-3.5 py-2 flex items-center gap-2">
+            <span>🔍</span>
+            <input type="text" placeholder="Cari roti, bento, atau resto terdekat..." class="w-full text-xs font-bold text-[#1E293B] outline-none" />
+          </div>
+        </div>
+
+        <div class="p-4 space-y-4">
+          <!-- Category Grid -->
+          <div class="chunky-card-sm p-3 grid grid-cols-4 gap-2 text-center">
+            <div class="cursor-pointer">
+              <div class="w-11 h-11 mx-auto rounded-2xl bg-orange-100 border-2 border-[#1E293B] flex items-center justify-center text-lg">🍔</div>
+              <p class="text-[10px] font-extrabold mt-1">Makan Kilat</p>
+            </div>
+            <div class="cursor-pointer">
+              <div class="w-11 h-11 mx-auto rounded-2xl bg-amber-100 border-2 border-[#1E293B] flex items-center justify-center text-lg">🥐</div>
+              <p class="text-[10px] font-extrabold mt-1">Roti & Pastry</p>
+            </div>
+            <div class="cursor-pointer">
+              <div class="w-11 h-11 mx-auto rounded-2xl bg-emerald-100 border-2 border-[#1E293B] flex items-center justify-center text-lg">🧋</div>
+              <p class="text-[10px] font-extrabold mt-1">Minuman</p>
+            </div>
+            <div class="cursor-pointer">
+              <div class="w-11 h-11 mx-auto rounded-2xl bg-rose-100 border-2 border-[#1E293B] flex items-center justify-center text-lg">🔥</div>
+              <p class="text-[10px] font-extrabold mt-1">Diskon 70%</p>
+            </div>
+          </div>
+
+          <!-- Time-Decay Pricing Banner -->
+          <div class="chunky-card p-3.5 bg-gradient-to-r from-[#FF7A00] to-[#F59E0B] text-white flex items-center justify-between gap-2">
+            <div>
+              <span class="px-2 py-0.5 bg-[#1E293B] text-amber-300 text-[9px] font-extrabold rounded-md uppercase">Time-Decay Pricing</span>
+              <h3 class="text-sm font-extrabold mt-1">Makin Malam, Harga Anjlok! 🔥</h3>
+              <p class="text-[11px] font-medium text-orange-50 leading-snug">Diskon naik otomatis tiap menit mendekati jam toko tutup.</p>
+            </div>
+            <div class="bg-white text-[#1E293B] border-2 border-[#1E293B] rounded-2xl px-3 py-2 text-center shrink-0">
+              <p class="text-[8px] font-extrabold text-slate-400">MAX HEMAT</p>
+              <p class="text-base font-black text-[#EA580C]">70%</p>
+            </div>
+          </div>
+
+          <!-- Section Header -->
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-extrabold text-[#1E293B]">Pilihan Makanan Terdekat</h3>
+              <p class="text-[11px] font-semibold text-slate-500">Bantu cegah food waste & hemat maksimal!</p>
+            </div>
+            <span class="text-xs font-extrabold text-[#EA580C]">Lihat Semua</span>
+          </div>
+
+          <!-- FOOD ITEM 1 (Live Countdown) -->
+          <div class="chunky-card p-3.5 space-y-2.5">
+            <!-- Expiry Timer Header -->
+            <div class="bg-rose-50 border border-rose-300 rounded-xl px-3 py-1.5 flex items-center justify-between">
+              <span class="text-[10px] font-extrabold text-rose-700 flex items-center gap-1">⏰ JAM LAYAK DIMAKAN:</span>
+              <span id="timer-1" class="font-mono text-xs font-black text-rose-600 bg-white px-2 py-0.5 rounded-lg border border-rose-200">01j : 41m : 16d</span>
+            </div>
+
+            <div class="flex gap-3">
+              <div class="relative w-28 h-28 rounded-2xl overflow-hidden border-2 border-[#1E293B] shrink-0">
+                <img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=400&q=80" alt="Artisan Sandwich" class="w-full h-full object-cover" />
+                <span class="absolute top-1.5 left-1.5 bg-rose-500 text-white text-[10px] font-black px-2 py-0.5 rounded-lg border border-[#1E293B]">-60%</span>
+              </div>
+              <div class="flex-1 flex flex-col justify-between">
+                <div>
+                  <p class="text-[10px] font-extrabold text-slate-400 uppercase">Toko Roti Gelar • 0.8 KM</p>
+                  <h4 class="text-sm font-extrabold text-[#1E293B] leading-tight">Artisan Sandwich & Croissant Pack</h4>
+                </div>
+                <div>
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="text-base font-black text-[#EA580C]">Rp 18.000</span>
+                    <span class="text-[11px] font-bold text-slate-400 line-through">Rp 45.000</span>
+                  </div>
+                  <div class="flex items-center justify-between mt-1.5">
+                    <span class="px-2 py-0.5 bg-amber-100 border border-amber-400 rounded-lg text-[10px] font-extrabold text-amber-800">🔒 Sisa 2 porsi</span>
+                    <button onclick="switchScreen('checkout')" class="px-3 py-1 bg-[#10B981] text-white text-xs font-extrabold rounded-xl border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">+ Tambah</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FOOD ITEM 2 (Live Countdown) -->
+          <div class="chunky-card p-3.5 space-y-2.5">
+            <div class="bg-amber-50 border border-amber-300 rounded-xl px-3 py-1.5 flex items-center justify-between">
+              <span class="text-[10px] font-extrabold text-amber-800 flex items-center gap-1">⏳ JAM LAYAK DIMAKAN:</span>
+              <span id="timer-2" class="font-mono text-xs font-black text-amber-700 bg-white px-2 py-0.5 rounded-lg border border-amber-200">02j : 13m : 57d</span>
+            </div>
+
+            <div class="flex gap-3">
+              <div class="relative w-28 h-28 rounded-2xl overflow-hidden border-2 border-[#1E293B] shrink-0">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80" alt="Healthy Bento Bowl" class="w-full h-full object-cover" />
+                <span class="absolute top-1.5 left-1.5 bg-rose-500 text-white text-[10px] font-black px-2 py-0.5 rounded-lg border border-[#1E293B]">-50%</span>
+              </div>
+              <div class="flex-1 flex flex-col justify-between">
+                <div>
+                  <p class="text-[10px] font-extrabold text-slate-400 uppercase">Resto Bento Mania • 1.2 KM</p>
+                  <h4 class="text-sm font-extrabold text-[#1E293B] leading-tight">Healthy Protein Salad & Tofu Bowl</h4>
+                </div>
+                <div>
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="text-base font-black text-[#EA580C]">Rp 22.500</span>
+                    <span class="text-[11px] font-bold text-slate-400 line-through">Rp 45.000</span>
+                  </div>
+                  <div class="flex items-center justify-between mt-1.5">
+                    <span class="px-2 py-0.5 bg-amber-100 border border-amber-400 rounded-lg text-[10px] font-extrabold text-amber-800">🔒 Sisa 4 porsi</span>
+                    <button onclick="switchScreen('checkout')" class="px-3 py-1 bg-[#10B981] text-white text-xs font-extrabold rounded-xl border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">+ Tambah</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. CHECKOUT & LOCATION PICK-UP ==================== -->
+      <section id="screen-checkout" class="hidden p-4 pb-24 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <button onclick="switchScreen('home')" class="w-9 h-9 chunky-btn bg-white flex items-center justify-center font-extrabold">←</button>
+            <h2 class="text-base font-extrabold text-[#1E293B]">Checkout Pesanan</h2>
+          </div>
+          <span class="px-2.5 py-1 bg-[#FFEDD5] border border-[#FF7A00] rounded-xl text-[11px] font-extrabold text-[#C2410C]">Order #FFY-8821</span>
+        </div>
+
+        <!-- Geofencing Map Card -->
+        <div class="chunky-card p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-[#1E293B]">🗺️ Lokasi Ambil (Pick-Up)</span>
+            <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-[10px] font-extrabold rounded-lg">Dalam Radius 1.2 KM</span>
+          </div>
+
+          <!-- Visual Map Route -->
+          <div class="h-32 rounded-2xl bg-emerald-50 border-2 border-[#1E293B] relative overflow-hidden p-3 flex items-center justify-between">
+            <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#10B981 1.5px, transparent 1.5px); background-size: 14px 14px;"></div>
+            <!-- Dashed Route -->
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 300 110">
+              <path d="M 65 75 Q 150 30 235 42" fill="none" stroke="#FF7A00" stroke-width="4" stroke-dasharray="6,6"/>
+            </svg>
+            <div class="relative z-10 mt-10 text-center">
+              <span class="px-2 py-0.5 bg-[#1E293B] text-white text-[9px] font-bold rounded-md">Lokasi Kamu</span>
+              <div class="w-7 h-7 mx-auto mt-1 rounded-full bg-amber-300 border-2 border-[#1E293B] flex items-center justify-center text-xs">🧑</div>
+            </div>
+            <div class="relative z-10 mb-6 text-center">
+              <span class="px-2 py-0.5 bg-[#FF7A00] text-white text-[9px] font-bold rounded-md">Toko Roti Gelar</span>
+              <div class="w-8 h-8 mx-auto mt-1 rounded-full bg-white border-2 border-[#1E293B] flex items-center justify-center text-sm">🐱</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <div>
+              <p class="text-xs font-extrabold text-[#1E293B]">Toko Roti Gelar Waroeng</p>
+              <p class="text-[11px] text-slate-500">Jl. Sudirman No. 42, Jakarta Pusat</p>
+            </div>
+            <span class="text-xs font-extrabold text-[#EA580C] underline">Petunjuk</span>
+          </div>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="chunky-card p-3.5 space-y-2.5">
+          <h3 class="text-xs font-extrabold text-[#1E293B]">Metode Pembayaran</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="p-2.5 rounded-2xl border-2 border-[#1E293B] bg-orange-50 flex items-center justify-between cursor-pointer">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[#FF7A00] text-white text-xs font-black flex items-center justify-center">⚡</span>
+                <span class="text-xs font-extrabold">KenyangPay</span>
+              </div>
+              <input type="radio" name="pay" checked class="accent-[#FF7A00]" />
+            </label>
+            <label class="p-2.5 rounded-2xl border-2 border-slate-200 bg-white flex items-center justify-between cursor-pointer">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-sky-500 text-white text-xs font-black flex items-center justify-center">G</span>
+                <span class="text-xs font-extrabold">GoPay</span>
+              </div>
+              <input type="radio" name="pay" class="accent-[#FF7A00]" />
+            </label>
+            <label class="p-2.5 rounded-2xl border-2 border-slate-200 bg-white flex items-center justify-between cursor-pointer">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-purple-600 text-white text-xs font-black flex items-center justify-center">O</span>
+                <span class="text-xs font-extrabold">OVO</span>
+              </div>
+              <input type="radio" name="pay" class="accent-[#FF7A00]" />
+            </label>
+            <label class="p-2.5 rounded-2xl border-2 border-slate-200 bg-white flex items-center justify-between cursor-pointer">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-blue-500 text-white text-xs font-black flex items-center justify-center">D</span>
+                <span class="text-xs font-extrabold">DANA</span>
+              </div>
+              <input type="radio" name="pay" class="accent-[#FF7A00]" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Payment Breakdown -->
+        <div class="chunky-card p-3.5 space-y-2 text-xs">
+          <h3 class="font-extrabold text-[#1E293B]">Rincian Pembayaran</h3>
+          <div class="flex justify-between text-slate-600 font-semibold">
+            <span>Artisan Bakery Pack (x1)</span>
+            <span>Rp 18.000</span>
+          </div>
+          <div class="flex justify-between text-emerald-600 font-bold">
+            <span>Hemat Time-Decay (60%)</span>
+            <span>-Rp 27.000</span>
+          </div>
+          <div class="flex justify-between text-slate-600 font-semibold">
+            <span>Biaya Layanan Savior</span>
+            <span>Rp 2.000</span>
+          </div>
+          <div class="border-t-2 border-dashed border-slate-200 pt-2 flex justify-between items-center">
+            <span class="font-extrabold text-[#1E293B]">TOTAL BAYAR</span>
+            <span class="text-base font-black text-[#EA580C]">Rp 20.000</span>
+          </div>
+        </div>
+
+        <button onclick="switchScreen('review')" class="w-full py-3.5 bg-[#10B981] text-white font-extrabold text-sm chunky-btn">
+          🔒 KONFIRMASI & BAYAR
+        </button>
+      </section>
+
+      <!-- ==================== 5. DRIVER RATING & REVIEW ==================== -->
+      <section id="screen-review" class="hidden p-4 pb-24 space-y-4">
+        <!-- Delivery Complete Banner -->
+        <div class="chunky-card p-4 bg-[#10B981] text-white flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-emerald-800 px-2 py-0.5 rounded-md">Status Selesai</span>
+            <h2 class="text-base font-extrabold mt-1">Makanan Sudah Sampai! 🎉</h2>
+          </div>
+          <span class="bg-white text-[#1E293B] border-2 border-[#1E293B] px-2.5 py-1 rounded-xl text-xs font-black">#FFY-8821</span>
+        </div>
+
+        <!-- Reactive Mascot Feedback Box -->
+        <div class="chunky-card p-3.5 bg-amber-50 flex items-center justify-between gap-3">
+          <div>
+            <span id="mascot-badge" class="px-2 py-0.5 bg-[#FF7A00] text-white text-[9px] font-extrabold rounded-md uppercase">Sangat Puas!</span>
+            <p id="mascot-quote" class="text-xs font-extrabold text-[#1E293B] mt-1">"Wah, terima kasih udah bantu abang ojol & resto!"</p>
+          </div>
+          <div class="w-12 h-12 rounded-full bg-white border-2 border-[#1E293B] flex items-center justify-center text-2xl shrink-0">🐱</div>
+        </div>
+
+        <!-- Driver Rating Card -->
+        <div class="chunky-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-full bg-sky-100 border-2 border-[#1E293B] flex items-center justify-center text-xl">🛵</div>
+              <div>
+                <h4 class="text-xs font-extrabold text-[#1E293B]">Pak Asep Supriatna</h4>
+                <p class="text-[10px] font-bold text-slate-400">Honda Vario • B 4819 KKK</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-[10px] font-extrabold rounded-lg">FastCourier</span>
+          </div>
+
+          <p class="text-center text-xs font-extrabold text-[#1E293B]">Gimana pelayanan pengantaran Abang Ojol?</p>
+          <div class="flex justify-center gap-2 text-2xl" id="driver-stars">
+            <button onclick="setRating(1)" class="star-btn text-amber-400">★</button>
+            <button onclick="setRating(2)" class="star-btn text-amber-400">★</button>
+            <button onclick="setRating(3)" class="star-btn text-amber-400">★</button>
+            <button onclick="setRating(4)" class="star-btn text-amber-400">★</button>
+            <button onclick="setRating(5)" class="star-btn text-amber-400">★</button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button onclick="this.classList.toggle('bg-[#FF7A00]'); this.classList.toggle('text-white')" class="px-2.5 py-1 rounded-xl border border-[#1E293B] bg-[#FF7A00] text-white text-[10px] font-extrabold">⚡ Ramah & Cepat</button>
+            <button onclick="this.classList.toggle('bg-[#FF7A00]'); this.classList.toggle('text-white')" class="px-2.5 py-1 rounded-xl border border-[#1E293B] bg-[#FF7A00] text-white text-[10px] font-extrabold">🍱 Makanan Aman</button>
+            <button onclick="this.classList.toggle('bg-[#FF7A00]'); this.classList.toggle('text-white')" class="px-2.5 py-1 rounded-xl border border-[#1E293B] bg-slate-100 text-[#1E293B] text-[10px] font-extrabold">🛵 Berkendara Rapi</button>
+          </div>
+        </div>
+
+        <!-- Food Review Card -->
+        <div class="chunky-card p-4 space-y-2.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 border-2 border-[#1E293B] flex items-center justify-center">🥐</div>
+            <div>
+              <h4 class="text-xs font-extrabold text-[#1E293B]">Ulasan Makanan & Toko</h4>
+              <p class="text-[10px] font-bold text-slate-400">Toko Roti Gelar Waroeng</p>
+            </div>
+          </div>
+          <textarea rows="2" class="w-full rounded-xl border-2 border-[#1E293B] p-2.5 text-xs font-semibold outline-none" placeholder="Tulis ulasan kesegaran makanan...">Rotinya masih sangat lembut, hangat, dan diskonnya penyelamat tanggal tua!</textarea>
+          <button onclick="switchScreen('home')" class="w-full py-3 bg-[#FF7A00] text-white text-xs font-extrabold chunky-btn">
+            KIRIM ULASAN & DAPAT +50 REWARD STAR ⭐
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 6. PROFILE & EDIT PROFILE ==================== -->
+      <section id="screen-profile" class="hidden p-4 pb-24 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <button onclick="switchScreen('home')" class="w-9 h-9 chunky-btn bg-white flex items-center justify-center font-extrabold">←</button>
+          <h2 class="text-base font-extrabold text-[#1E293B]">Profil Saya</h2>
+        </div>
+
+        <!-- Gojek-Style Dark Profile Card -->
+        <div class="rounded-3xl bg-[#1E293B] text-white border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#FF7A00] overflow-hidden">
+          <div class="p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#FF7A00] to-amber-300 border-2 border-white flex items-center justify-center text-2xl shrink-0">
+                👩‍🎤
+              </div>
+              <div>
+                <h3 id="display-name" class="text-base font-extrabold">Queensa suka hemat</h3>
+                <p id="display-email" class="text-[11px] text-slate-300">queensa.khadijah@gmail.com</p>
+                <p id="display-phone" class="text-[11px] text-slate-400">+6281385641793</p>
+              </div>
+            </div>
+            <button onclick="openEditModal()" class="w-9 h-9 rounded-xl bg-slate-700 hover:bg-slate-600 flex items-center justify-center text-sm">✏️</button>
+          </div>
+
+          <!-- Membership Banner Strip -->
+          <div onclick="switchScreen('membership')" class="bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-200 text-[#1E293B] px-4 py-2.5 flex items-center justify-between cursor-pointer">
+            <div class="flex items-center gap-1.5 font-extrabold text-xs">
+              <span>⭐</span>
+              <span>New Star</span>
+            </div>
+            <div class="flex items-center gap-1.5 font-extrabold text-xs">
+              <span>8.797 Reward Stars</span>
+              <span class="w-5 h-5 rounded-full bg-[#1E293B] text-white flex items-center justify-center text-[10px]">→</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preferences List -->
+        <div class="space-y-2">
+          <p class="text-xs font-extrabold text-slate-500 px-1">Preferensi Akun</p>
+          <div class="chunky-card divide-y-2 divide-slate-100 overflow-hidden">
+            <div onclick="switchScreen('membership')" class="p-3.5 flex items-center justify-between cursor-pointer hover:bg-orange-50">
+              <div class="flex items-center gap-3">
+                <span>👑</span>
+                <span class="text-xs font-extrabold text-[#1E293B]">Membership & Reward Stars</span>
+                <span class="px-2 py-0.5 bg-emerald-500 text-white text-[9px] font-extrabold rounded-full">Aktif</span>
+              </div>
+              <span class="text-slate-400 font-bold">›</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between cursor-pointer hover:bg-orange-50">
+              <div class="flex items-center gap-3">
+                <span>🛡️</span>
+                <span class="text-xs font-extrabold text-[#1E293B]">Keamanan Akun & Apple ID</span>
+              </div>
+              <span class="text-slate-400 font-bold">›</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between cursor-pointer hover:bg-orange-50">
+              <div class="flex items-center gap-3">
+                <span>💳</span>
+                <span class="text-xs font-extrabold text-[#1E293B]">Metode Pembayaran</span>
+              </div>
+              <span class="text-slate-400 font-bold">›</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between cursor-pointer hover:bg-orange-50">
+              <div class="flex items-center gap-3">
+                <span>📍</span>
+                <span class="text-xs font-extrabold text-[#1E293B]">Alamat Tersimpan</span>
+              </div>
+              <span class="text-slate-400 font-bold">›</span>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="switchScreen('signin')" class="w-full py-3 bg-rose-50 text-rose-600 font-extrabold text-xs chunky-btn">
+          Keluar Akun (Sign Out)
+        </button>
+      </section>
+
+      <!-- ==================== 7. MEMBERSHIP SCREEN ==================== -->
+      <section id="screen-membership" class="hidden p-4 pb-24 space-y-4 bg-[#111827] min-h-full text-white">
+        <div class="flex items-center justify-between">
+          <button onclick="switchScreen('profile')" class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-extrabold">←</button>
+          <span class="text-sm font-extrabold">New Star Membership</span>
+          <span class="px-2.5 py-1 rounded-full bg-slate-800 text-[11px] font-bold">ℹ️ Info</span>
+        </div>
+
+        <!-- 3D New Star Card -->
+        <div class="rounded-3xl bg-gradient-to-b from-[#134E4A] to-[#0F172A] border-2 border-emerald-400/40 p-5 text-center space-y-4 shadow-xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold">
+            New Star Member
+          </span>
+
+          <!-- Star Emblem -->
+          <div class="w-28 h-28 mx-auto rounded-3xl bg-teal-900/60 border-2 border-teal-400/30 flex items-center justify-center shadow-inner">
+            <span class="text-6xl drop-shadow-[0_4px_12px_rgba(250,204,21,0.6)]">⭐</span>
+          </div>
+
+          <div class="grid grid-cols-2 divide-x divide-slate-700 pt-1">
+            <div>
+              <p class="text-xl font-black text-white">4.564</p>
+              <p class="text-[11px] text-slate-400 font-semibold">Level Star</p>
+            </div>
+            <div>
+              <p class="text-xl font-black text-amber-400">8.797</p>
+              <p class="text-[11px] text-slate-400 font-semibold">Reward Star</p>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="bg-slate-900/90 rounded-2xl p-3 space-y-2 text-left">
+            <p class="text-[11px] text-slate-300 font-semibold text-center">
+              436 Level Star lagi untuk naik ke <span class="text-amber-400 font-extrabold">Rising Star</span> sebelum 31 Dec 2026
+            </p>
+            <div class="w-full h-2.5 bg-slate-700 rounded-full overflow-hidden">
+              <div class="w-[82%] h-full bg-gradient-to-r from-amber-400 to-emerald-400 rounded-full"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-extrabold text-center">Nikmati 3 Benefit Eksklusif</h3>
+
+          <div class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 flex items-center gap-3">
+            <span class="text-2xl">🌟</span>
+            <div>
+              <h4 class="text-xs font-extrabold">Dapetin Star di tiap transaksi</h4>
+              <p class="text-[11px] text-slate-400">1.2x lebih cepat dengan KenyangPay!</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 flex items-center gap-3">
+            <span class="text-2xl">🎟️</span>
+            <div>
+              <h4 class="text-xs font-extrabold">Voucher Ekstra Time-Decay 15%</h4>
+              <p class="text-[11px] text-slate-400">Tambahan diskon khusus penyelamat makanan.</p>
+            </div>
+          </div>
+
+          <button onclick="switchScreen('home')" class="w-full py-3 rounded-full bg-white text-[#1E293B] font-extrabold text-xs shadow-lg mt-2">
+            ⬇️ Tukar Reward Star Sekarang!
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- EDIT PROFILE MODAL -->
+    <div id="edit-modal" class="hidden absolute inset-0 bg-black/60 z-40 flex items-end">
+      <div class="w-full bg-[#FFF8EE] rounded-t-3xl border-t-4 border-[#1E293B] p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-[#1E293B]">Edit Profil</h3>
+          <button onclick="closeEditModal()" class="text-sm font-extrabold text-slate-500">✕</button>
+        </div>
+        <div class="chunky-input px-3.5 py-2">
+          <label class="text-[10px] font-extrabold text-slate-400 uppercase">Nama Tampilan</label>
+          <input id="input-name" type="text" value="Queensa suka hemat" class="w-full text-xs font-bold outline-none" />
+        </div>
+        <div class="chunky-input px-3.5 py-2">
+          <label class="text-[10px] font-extrabold text-slate-400 uppercase">Email</label>
+          <input id="input-email" type="email" value="queensa.khadijah@gmail.com" class="w-full text-xs font-bold outline-none" />
+        </div>
+        <div class="chunky-input px-3.5 py-2">
+          <label class="text-[10px] font-extrabold text-slate-400 uppercase">Nomor HP</label>
+          <input id="input-phone" type="text" value="+6281385641793" class="w-full text-xs font-bold outline-none" />
+        </div>
+        <button onclick="saveProfile()" class="w-full py-3 bg-[#FF7A00] text-white font-extrabold text-xs chunky-btn">
+          SIMPAN PERUBAHAN
+        </button>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION BAR (Visible after login) -->
+    <nav id="bottom-nav" class="hidden bg-white border-t-[2.5px] border-[#1E293B] px-4 py-2 flex items-center justify-around z-30 shrink-0">
+      <button onclick="switchScreen('home')" class="flex flex-col items-center text-[10px] font-extrabold text-[#FF7A00]">
+        <span class="text-lg">🏠</span>
+        <span>Beranda</span>
+      </button>
+      <button onclick="switchScreen('checkout')" class="flex flex-col items-center text-[10px] font-extrabold text-slate-500">
+        <span class="text-lg">🛍️</span>
+        <span>Pesanan</span>
+      </button>
+      <button onclick="switchScreen('membership')" class="flex flex-col items-center text-[10px] font-extrabold text-slate-500">
+        <span class="text-lg">⭐</span>
+        <span>Member</span>
+      </button>
+      <button onclick="switchScreen('profile')" class="flex flex-col items-center text-[10px] font-extrabold text-slate-500">
+        <span class="text-lg">👤</span>
+        <span>Profil</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    const screens = ['signin', 'signup', 'home', 'checkout', 'review', 'profile', 'membership'];
+
+    function switchScreen(target) {
+      screens.forEach(s => {
+        document.getElementById('screen-' + s).classList.add('hidden');
+      });
+      document.getElementById('screen-' + target).classList.remove('hidden');
+      document.getElementById('app-screens').scrollTop = 0;
+
+      // Show bottom nav only on main screens
+      const nav = document.getElementById('bottom-nav');
+      if (target === 'signin' || target === 'signup') {
+        nav.classList.add('hidden');
+      } else {
+        nav.classList.remove('hidden');
+      }
+    }
+
+    function togglePass() {
+      const input = document.getElementById('login-pass');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    // Live Countdown Timers
+    let sec1 = 1 * 3600 + 41 * 60 + 16;
+    let sec2 = 2 * 3600 + 13 * 60 + 57;
+
+    function formatTime(totalSeconds) {
+      const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSeconds % 60).padStart(2, '0');
+      return `${h}j : ${m}m : ${s}d`;
+    }
+
+    setInterval(() => {
+      if (sec1 > 0) sec1--;
+      if (sec2 > 0) sec2--;
+      const el1 = document.getElementById('timer-1');
+      const el2 = document.getElementById('timer-2');
+      if (el1) el1.textContent = formatTime(sec1);
+      if (el2) el2.textContent = formatTime(sec2);
+    }, 1000);
+
+    // Interactive Driver Rating
+    function setRating(stars) {
+      const btns = document.querySelectorAll('#driver-stars .star-btn');
+      btns.forEach((b, idx) => {
+        b.classList.toggle('text-amber-400', idx < stars);
+        b.classList.toggle('text-slate-300', idx >= stars);
+      });
+
+      const badge = document.getElementById('mascot-badge');
+      const quote = document.getElementById('mascot-quote');
+      if (stars >= 4) {
+        badge.textContent = 'Sangat Puas!';
+        quote.textContent = '"Wah, terima kasih udah bantu abang ojol & resto!"';
+      } else if (stars === 3) {
+        badge.textContent = 'Cukup Baik';
+        quote.textContent = '"Makasih masukannya! Kami bakal bikin makin kilat!"';
+      } else {
+        badge.textContent = 'Mohon Maaf';
+        quote.textContent = '"Maaf ya kalau kurang nyaman, tim KK segera evaluasi!"';
+      }
+    }
+
+    // Edit Profile Modal Controls
+    function openEditModal() {
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    }
+    function saveProfile() {
+      document.getElementById('display-name').textContent = document.getElementById('input-name').value;
+      document.getElementById('display-email').textContent = document.getElementById('input-email').value;
+      document.getElementById('display-phone').textContent = document.getElementById('input-phone').value;
+      closeEditModal();
+    }
+  </script>
+</body>
+</html>
