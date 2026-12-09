@@ -20,4 +20,5 @@ melalui menu **Tambahkan ke layar utama** setelah dipublikasikan dengan HTTPS.
 ## Membuat APK Android
 
 Gunakan URL GitHub Pages di [PWABuilder](https://www.pwabuilder.com/), pilih
-**Package For Stores > Android**, lalu ikuti langkah pembuatan paket Android.
+**Package For Stores > Android**, pilih mode **Web View** agar tidak memakai
+bilah alamat browser, lalu unduh paket Android. APK memuat situs dari internet.
