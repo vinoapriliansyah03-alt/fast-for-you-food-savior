@@ -1,0 +1,26 @@
+{
+  "name": "Fast For You - Kenyang Kilat Food Savior",
+  "short_name": "Fast For You",
+  "description": "Demo UI aplikasi pemesanan makanan Kenyang Kilat.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8EE",
+  "theme_color": "#FF7A00",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

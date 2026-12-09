@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fast For You ⚡ — Kenyang Kilat Food Savior</title>
+  <meta name="theme-color" content="#FF7A00" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -830,6 +832,14 @@
       document.getElementById('display-email').textContent = document.getElementById('input-email').value;
       document.getElementById('display-phone').textContent = document.getElementById('input-phone').value;
       closeEditModal();
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(error => {
+          console.error('Service worker registration failed:', error);
+        });
+      });
     }
   </script>
 </body>
